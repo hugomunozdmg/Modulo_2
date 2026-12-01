@@ -31,6 +31,8 @@ async function addMenu() {
     if (result.acknowledged) {
         menusList.push(newMenu)
         displayMenus(menusList)
+    } else {
+        
     }
 }
 

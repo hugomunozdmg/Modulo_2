@@ -25,14 +25,19 @@ app.get("/api/menus", async (req, res) => {
 
 app.post("/api/add-menu", async (req, res) => {
     let newMenu = req.body
-    let response = await db.collection("menus").insertOne(newMenu)
+
+    let existMenu = await db.collection("menus").findOne({ number: newMenu.number })
+    let response = { acknowledged: false }
+    if (!existMenu) {
+        response = await db.collection("menus").insertOne(newMenu)
+    }
+
 
     res.send(response)
 })
 
 
 app.put("/api/edit-menu", async (req, res) => {
-    console.log(req.body)
     let editedMenu = req.body
     let response = await db.collection("menus").updateOne({ number: editedMenu.number }, { $set: editedMenu })
     res.send(response)
