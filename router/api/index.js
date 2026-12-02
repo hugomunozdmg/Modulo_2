@@ -18,10 +18,6 @@ app.locals.db = await connectDb()
 app.use("/pokemon", pokemon)
 
 
-
-
-
-
 app.get("/", (req, res) => {
     return res.send({ data: "hello" })
 })
